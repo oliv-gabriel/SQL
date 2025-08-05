@@ -1,0 +1,1644 @@
+**** start log for Process #8236 *************************
+Time: 15:41:26 Attach      [0]          installed                      session #
+    Log started for 353 - Cadastrar meta diaria por RCA (Valor) [process id 8236,2851]
+Time: 15:41:32 Prepare     [244887156]  OCIStmtPrepare                 session #
+    SELECT COUNT(*)
+      FROM PCDATAS
+     WHERE DIAUTIL = 'S' AND DATA BETWEEN TO_DATE('01072025','DDMMYYYY') AND TO_DATE('31072025','DDMMYYYY')
+       AND DIAUTIL = 'S'
+Time: 15:41:32 Execute     [244887156]  OCIStmtExecute                 session #2
+    SELECT COUNT(*)
+      FROM PCDATAS
+     WHERE DIAUTIL = 'S' AND DATA BETWEEN TO_DATE('01072025','DDMMYYYY') AND TO_DATE('31072025','DDMMYYYY')
+       AND DIAUTIL = 'S'
+Time: 15:41:32 Prepare     [244877076]  OCIStmtPrepare                 session #
+    SELECT SUM(NVL(PCMETARCA.VLVENDAPREV,0)) VLVENDAPREV,
+           SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+           SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+           SUM(NVL(PCMETARCA.NUMCLIPOS,0)) NUMCLIPOS
+      FROM PCMETARCA, PCUSUARI
+     WHERE DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY') AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+       AND PCMETARCA.CODUSUR = PCUSUARI.CODUSUR
+       AND PCUSUARI.CODSUPERVISOR = :CODSUPERVISOR
+     AND PCUSUARI.DTTERMINO IS NULL
+     AND PCMETARCA.CODFILIAL = :CODFILIAL
+Time: 15:41:32 Bind (in)   [244877076]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:32 Bind (in)   [244877076]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:32 Bind (in)   [244877076]  bind function                  session #
+    27.000000
+Time: 15:41:32 Bind (in)   [244877076]  bind function                  session #
+    '1'
+Time: 15:41:32 Execute     [244877076]  OCIStmtExecute                 session #2
+    SELECT SUM(NVL(PCMETARCA.VLVENDAPREV,0)) VLVENDAPREV,
+           SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+           SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+           SUM(NVL(PCMETARCA.NUMCLIPOS,0)) NUMCLIPOS
+      FROM PCMETARCA, PCUSUARI
+     WHERE DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY') AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+       AND PCMETARCA.CODUSUR = PCUSUARI.CODUSUR
+       AND PCUSUARI.CODSUPERVISOR = :CODSUPERVISOR
+     AND PCUSUARI.DTTERMINO IS NULL
+     AND PCMETARCA.CODFILIAL = :CODFILIAL
+Time: 15:41:32 Bind (out)  [244877076]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:32 Bind (out)  [244877076]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:32 Bind (out)  [244877076]  bind function                  session #
+    27.000000
+Time: 15:41:32 Bind (out)  [244877076]  bind function                  session #
+    '1'
+Time: 15:41:32 Prepare     [247962852]  OCIStmtPrepare                 session #
+    SELECT CODUSUR, NOME,
+           NVL(PERMETA,0) PERMETA,
+           NVL(VLVENDAPREV,0) VLVENDAPREV,
+           NVL(QTITENSPEDPREV,0) QTITENSPEDPREV,
+           NVL(QTPEDPREV,0) QTPEDPREV,
+           NVL(PCUSUARI.NUMCLIPOS,0) NUMCLIPOS
+    FROM PCUSUARI
+    WHERE CODSUPERVISOR = :CODSUPERVISOR
+      AND DTTERMINO IS NULL
+    ORDER BY CODUSUR
+Time: 15:41:32 Bind (in)   [247962852]  bind function                  session #
+    27.000000
+Time: 15:41:32 Execute     [247962852]  OCIStmtExecute                 session #2
+    SELECT CODUSUR, NOME,
+           NVL(PERMETA,0) PERMETA,
+           NVL(VLVENDAPREV,0) VLVENDAPREV,
+           NVL(QTITENSPEDPREV,0) QTITENSPEDPREV,
+           NVL(QTPEDPREV,0) QTPEDPREV,
+           NVL(PCUSUARI.NUMCLIPOS,0) NUMCLIPOS
+    FROM PCUSUARI
+    WHERE CODSUPERVISOR = :CODSUPERVISOR
+      AND DTTERMINO IS NULL
+    ORDER BY CODUSUR
+Time: 15:41:32 Bind (out)  [247962852]  bind function                  session #
+    27.000000
+Time: 15:41:32 Prepare     [244881220]  OCIStmtPrepare                 session #
+    SELECT PCMETARCA.DATA, 
+                  TO_CHAR(PCMETARCA.DATA, 'DD') DIA, 
+                   TO_CHAR(PCMETARCA.DATA, 'MM') MES,  
+                   NVL(PCMETARCA.PERVENDAPREV,0) PERVENDAPREV, 
+                   NVL(PCMETARCA.VLVENDAPREV,0) VLVENDAPREV,
+                   PCMETARCA.CODUSUR, 
+                   PCMETARCA.CODFILIAL, 
+                   NVL(PCMETARCA.QTPEDPREV,0) QTPEDPREV,
+                   NVL(PCMETARCA.QTITENSPEDPREV,0) QTITENSPEDPREV,
+                   NVL(PCMETARCA.NUMCLIPOS,0) NUMCLIPOS
+    FROM PCMETARCA
+    WHERE DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND PCMETARCA.CODFILIAL = :CODFILIAL
+      AND PCMETARCA.CODUSUR = :CODUSUR
+    ORDER BY MES, DIA
+Time: 15:41:32 Bind (in)   [244881220]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:32 Bind (in)   [244881220]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:32 Bind (in)   [244881220]  bind function                  session #
+    '1'
+Time: 15:41:32 Bind (in)   [244881220]  bind function                  session #
+    1028.000000
+Time: 15:41:32 Execute     [244881220]  OCIStmtExecute                 session #2
+    SELECT PCMETARCA.DATA, 
+                  TO_CHAR(PCMETARCA.DATA, 'DD') DIA, 
+                   TO_CHAR(PCMETARCA.DATA, 'MM') MES,  
+                   NVL(PCMETARCA.PERVENDAPREV,0) PERVENDAPREV, 
+                   NVL(PCMETARCA.VLVENDAPREV,0) VLVENDAPREV,
+                   PCMETARCA.CODUSUR, 
+                   PCMETARCA.CODFILIAL, 
+                   NVL(PCMETARCA.QTPEDPREV,0) QTPEDPREV,
+                   NVL(PCMETARCA.QTITENSPEDPREV,0) QTITENSPEDPREV,
+                   NVL(PCMETARCA.NUMCLIPOS,0) NUMCLIPOS
+    FROM PCMETARCA
+    WHERE DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND PCMETARCA.CODFILIAL = :CODFILIAL
+      AND PCMETARCA.CODUSUR = :CODUSUR
+    ORDER BY MES, DIA
+Time: 15:41:32 Bind (out)  [244881220]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:32 Bind (out)  [244881220]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:32 Bind (out)  [244881220]  bind function                  session #
+    '1'
+Time: 15:41:32 Bind (out)  [244881220]  bind function                  session #
+    1028.000000
+Time: 15:41:32 Prepare     [244895464]  OCIStmtPrepare                 session #
+    SELECT SUM(NVL(VLVENDAPREV,0)) AS VLVENDAPREV,
+                   SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+                   SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+                   SUM(NVL(PCMETARCA.NUMCLIPOS,0)) NUMCLIPOS,
+                   COUNT(DATA) NDIAS
+    FROM PCMETARCA
+    WHERE CODUSUR = :CODUSUR
+      AND DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND CODFILIAL = :CODFILIAL
+Time: 15:41:32 Bind (in)   [244895464]  bind function                  session #
+    1028.000000
+Time: 15:41:32 Bind (in)   [244895464]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:32 Bind (in)   [244895464]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:32 Bind (in)   [244895464]  bind function                  session #
+    '1'
+Time: 15:41:32 Execute     [244895464]  OCIStmtExecute                 session #2
+    SELECT SUM(NVL(VLVENDAPREV,0)) AS VLVENDAPREV,
+                   SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+                   SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+                   SUM(NVL(PCMETARCA.NUMCLIPOS,0)) NUMCLIPOS,
+                   COUNT(DATA) NDIAS
+    FROM PCMETARCA
+    WHERE CODUSUR = :CODUSUR
+      AND DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND CODFILIAL = :CODFILIAL
+Time: 15:41:32 Bind (out)  [244895464]  bind function                  session #
+    1028.000000
+Time: 15:41:32 Bind (out)  [244895464]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:33 Bind (out)  [244895464]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:33 Bind (out)  [244895464]  bind function                  session #
+    '1'
+Time: 15:41:33 Transaction [0]          OCITransCommit                 session #2
+    Commit statement
+Time: 15:41:33 Prepare     [247835892]  OCIStmtPrepare                 session #
+    begin  :result := sys.dbms_transaction.local_transaction_id(true); end;
+Time: 15:41:33 Bind (in)   [247835892]  bind function                  session #
+    Null
+Time: 15:41:33 Execute     [247835892]  OCIStmtExecute                 session #2
+    begin  :result := sys.dbms_transaction.local_transaction_id(true); end;
+Time: 15:41:33 Bind (out)  [247835892]  bind function                  session #
+    '9.33.944988'
+Time: 15:41:33 Prepare     [247835892]  OCIStmtPrepare                 session #
+    begin  :result := sys.dbms_transaction.local_transaction_id; end;
+Time: 15:41:33 Bind (in)   [247835892]  bind function                  session #
+    Null
+Time: 15:41:33 Execute     [247835892]  OCIStmtExecute                 session #2
+    begin  :result := sys.dbms_transaction.local_transaction_id; end;
+Time: 15:41:33 Bind (out)  [247835892]  bind function                  session #
+    '9.33.944988'
+Time: 15:41:33 Prepare     [244881220]  OCIStmtPrepare                 session #
+    SELECT PCMETARCA.DATA, 
+                  TO_CHAR(PCMETARCA.DATA, 'DD') DIA, 
+                   TO_CHAR(PCMETARCA.DATA, 'MM') MES,  
+                   NVL(PCMETARCA.PERVENDAPREV,0) PERVENDAPREV, 
+                   NVL(PCMETARCA.VLVENDAPREV,0) VLVENDAPREV,
+                   PCMETARCA.CODUSUR, 
+                   PCMETARCA.CODFILIAL, 
+                   NVL(PCMETARCA.QTPEDPREV,0) QTPEDPREV,
+                   NVL(PCMETARCA.QTITENSPEDPREV,0) QTITENSPEDPREV,
+                   NVL(PCMETARCA.NUMCLIPOS,0) NUMCLIPOS
+    FROM PCMETARCA
+    WHERE DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND PCMETARCA.CODFILIAL = :CODFILIAL
+      AND PCMETARCA.CODUSUR = :CODUSUR
+    ORDER BY MES, DIA
+Time: 15:41:33 Bind (in)   [244881220]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:33 Bind (in)   [244881220]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:33 Bind (in)   [244881220]  bind function                  session #
+    '1'
+Time: 15:41:33 Bind (in)   [244881220]  bind function                  session #
+    1028.000000
+Time: 15:41:33 Execute     [244881220]  OCIStmtExecute                 session #2
+    SELECT PCMETARCA.DATA, 
+                  TO_CHAR(PCMETARCA.DATA, 'DD') DIA, 
+                   TO_CHAR(PCMETARCA.DATA, 'MM') MES,  
+                   NVL(PCMETARCA.PERVENDAPREV,0) PERVENDAPREV, 
+                   NVL(PCMETARCA.VLVENDAPREV,0) VLVENDAPREV,
+                   PCMETARCA.CODUSUR, 
+                   PCMETARCA.CODFILIAL, 
+                   NVL(PCMETARCA.QTPEDPREV,0) QTPEDPREV,
+                   NVL(PCMETARCA.QTITENSPEDPREV,0) QTITENSPEDPREV,
+                   NVL(PCMETARCA.NUMCLIPOS,0) NUMCLIPOS
+    FROM PCMETARCA
+    WHERE DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND PCMETARCA.CODFILIAL = :CODFILIAL
+      AND PCMETARCA.CODUSUR = :CODUSUR
+    ORDER BY MES, DIA
+Time: 15:41:33 Bind (out)  [244881220]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:33 Bind (out)  [244881220]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:33 Bind (out)  [244881220]  bind function                  session #
+    '1'
+Time: 15:41:33 Bind (out)  [244881220]  bind function                  session #
+    1028.000000
+Time: 15:41:33 Prepare     [244895464]  OCIStmtPrepare                 session #
+    SELECT SUM(NVL(VLVENDAPREV,0)) AS VLVENDAPREV,
+                   SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+                   SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+                   SUM(NVL(PCMETARCA.NUMCLIPOS,0)) NUMCLIPOS,
+                   COUNT(DATA) NDIAS
+    FROM PCMETARCA
+    WHERE CODUSUR = :CODUSUR
+      AND DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND CODFILIAL = :CODFILIAL
+Time: 15:41:33 Bind (in)   [244895464]  bind function                  session #
+    1028.000000
+Time: 15:41:33 Bind (in)   [244895464]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:33 Bind (in)   [244895464]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:33 Bind (in)   [244895464]  bind function                  session #
+    '1'
+Time: 15:41:33 Execute     [244895464]  OCIStmtExecute                 session #2
+    SELECT SUM(NVL(VLVENDAPREV,0)) AS VLVENDAPREV,
+                   SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+                   SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+                   SUM(NVL(PCMETARCA.NUMCLIPOS,0)) NUMCLIPOS,
+                   COUNT(DATA) NDIAS
+    FROM PCMETARCA
+    WHERE CODUSUR = :CODUSUR
+      AND DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND CODFILIAL = :CODFILIAL
+Time: 15:41:33 Bind (out)  [244895464]  bind function                  session #
+    1028.000000
+Time: 15:41:33 Bind (out)  [244895464]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:33 Bind (out)  [244895464]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:33 Bind (out)  [244895464]  bind function                  session #
+    '1'
+Time: 15:41:33 Prepare     [244877076]  OCIStmtPrepare                 session #
+    SELECT SUM(NVL(PCMETARCA.VLVENDAPREV,0)) VLVENDAPREV,
+           SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+           SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+           SUM(NVL(PCMETARCA.NUMCLIPOS,0))  NUMCLIPOS
+    FROM PCMETARCA, PCUSUARI
+     WHERE PCMETARCA.CODUSUR = PCUSUARI.CODUSUR AND PCMETARCA.DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY') AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+     AND PCMETARCA.CODUSUR = :CODUSUR
+     AND PCMETARCA.CODFILIAL = :CODFILIAL
+Time: 15:41:33 Bind (in)   [244877076]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:33 Bind (in)   [244877076]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:33 Bind (in)   [244877076]  bind function                  session #
+    1028.000000
+Time: 15:41:33 Bind (in)   [244877076]  bind function                  session #
+    '1'
+Time: 15:41:33 Execute     [244877076]  OCIStmtExecute                 session #2
+    SELECT SUM(NVL(PCMETARCA.VLVENDAPREV,0)) VLVENDAPREV,
+           SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+           SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+           SUM(NVL(PCMETARCA.NUMCLIPOS,0))  NUMCLIPOS
+    FROM PCMETARCA, PCUSUARI
+     WHERE PCMETARCA.CODUSUR = PCUSUARI.CODUSUR AND PCMETARCA.DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY') AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+     AND PCMETARCA.CODUSUR = :CODUSUR
+     AND PCMETARCA.CODFILIAL = :CODFILIAL
+Time: 15:41:33 Bind (out)  [244877076]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:33 Bind (out)  [244877076]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:33 Bind (out)  [244877076]  bind function                  session #
+    1028.000000
+Time: 15:41:33 Bind (out)  [244877076]  bind function                  session #
+    '1'
+Time: 15:41:33 Prepare     [247835892]  OCIStmtPrepare                 session #
+    UPDATE PCUSUARI SET VLVENDAPREV = :VLVENDAPREV,
+                        QTITENSPEDPREV = :QTITENSPEDPREV,
+                        QTPEDPREV = :QTPEDPREV,
+                        NUMCLIPOS = :NUMCLIPOS
+    WHERE CODUSUR =:CODUSUR
+Time: 15:41:33 Bind (in)   [247835892]  bind function                  session #
+    110000.000000
+Time: 15:41:33 Bind (in)   [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:33 Bind (in)   [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:33 Bind (in)   [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:33 Bind (in)   [247835892]  bind function                  session #
+    1028.000000
+Time: 15:41:33 Execute     [247835892]  OCIStmtExecute                 session #2
+    UPDATE PCUSUARI SET VLVENDAPREV = :VLVENDAPREV,
+                        QTITENSPEDPREV = :QTITENSPEDPREV,
+                        QTPEDPREV = :QTPEDPREV,
+                        NUMCLIPOS = :NUMCLIPOS
+    WHERE CODUSUR =:CODUSUR
+Time: 15:41:33 Bind (out)  [247835892]  bind function                  session #
+    110000.000000
+Time: 15:41:33 Bind (out)  [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:33 Bind (out)  [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:33 Bind (out)  [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:33 Bind (out)  [247835892]  bind function                  session #
+    1028.000000
+Time: 15:41:34 Prepare     [244881220]  OCIStmtPrepare                 session #
+    SELECT PCMETARCA.DATA, 
+                  TO_CHAR(PCMETARCA.DATA, 'DD') DIA, 
+                   TO_CHAR(PCMETARCA.DATA, 'MM') MES,  
+                   NVL(PCMETARCA.PERVENDAPREV,0) PERVENDAPREV, 
+                   NVL(PCMETARCA.VLVENDAPREV,0) VLVENDAPREV,
+                   PCMETARCA.CODUSUR, 
+                   PCMETARCA.CODFILIAL, 
+                   NVL(PCMETARCA.QTPEDPREV,0) QTPEDPREV,
+                   NVL(PCMETARCA.QTITENSPEDPREV,0) QTITENSPEDPREV,
+                   NVL(PCMETARCA.NUMCLIPOS,0) NUMCLIPOS
+    FROM PCMETARCA
+    WHERE DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND PCMETARCA.CODFILIAL = :CODFILIAL
+      AND PCMETARCA.CODUSUR = :CODUSUR
+    ORDER BY MES, DIA
+Time: 15:41:34 Bind (in)   [244881220]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:34 Bind (in)   [244881220]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:34 Bind (in)   [244881220]  bind function                  session #
+    '1'
+Time: 15:41:34 Bind (in)   [244881220]  bind function                  session #
+    1049.000000
+Time: 15:41:34 Execute     [244881220]  OCIStmtExecute                 session #2
+    SELECT PCMETARCA.DATA, 
+                  TO_CHAR(PCMETARCA.DATA, 'DD') DIA, 
+                   TO_CHAR(PCMETARCA.DATA, 'MM') MES,  
+                   NVL(PCMETARCA.PERVENDAPREV,0) PERVENDAPREV, 
+                   NVL(PCMETARCA.VLVENDAPREV,0) VLVENDAPREV,
+                   PCMETARCA.CODUSUR, 
+                   PCMETARCA.CODFILIAL, 
+                   NVL(PCMETARCA.QTPEDPREV,0) QTPEDPREV,
+                   NVL(PCMETARCA.QTITENSPEDPREV,0) QTITENSPEDPREV,
+                   NVL(PCMETARCA.NUMCLIPOS,0) NUMCLIPOS
+    FROM PCMETARCA
+    WHERE DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND PCMETARCA.CODFILIAL = :CODFILIAL
+      AND PCMETARCA.CODUSUR = :CODUSUR
+    ORDER BY MES, DIA
+Time: 15:41:34 Bind (out)  [244881220]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:34 Bind (out)  [244881220]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:34 Bind (out)  [244881220]  bind function                  session #
+    '1'
+Time: 15:41:34 Bind (out)  [244881220]  bind function                  session #
+    1049.000000
+Time: 15:41:34 Prepare     [244895464]  OCIStmtPrepare                 session #
+    SELECT SUM(NVL(VLVENDAPREV,0)) AS VLVENDAPREV,
+                   SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+                   SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+                   SUM(NVL(PCMETARCA.NUMCLIPOS,0)) NUMCLIPOS,
+                   COUNT(DATA) NDIAS
+    FROM PCMETARCA
+    WHERE CODUSUR = :CODUSUR
+      AND DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND CODFILIAL = :CODFILIAL
+Time: 15:41:34 Bind (in)   [244895464]  bind function                  session #
+    1049.000000
+Time: 15:41:34 Bind (in)   [244895464]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:34 Bind (in)   [244895464]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:34 Bind (in)   [244895464]  bind function                  session #
+    '1'
+Time: 15:41:34 Execute     [244895464]  OCIStmtExecute                 session #2
+    SELECT SUM(NVL(VLVENDAPREV,0)) AS VLVENDAPREV,
+                   SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+                   SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+                   SUM(NVL(PCMETARCA.NUMCLIPOS,0)) NUMCLIPOS,
+                   COUNT(DATA) NDIAS
+    FROM PCMETARCA
+    WHERE CODUSUR = :CODUSUR
+      AND DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND CODFILIAL = :CODFILIAL
+Time: 15:41:34 Bind (out)  [244895464]  bind function                  session #
+    1049.000000
+Time: 15:41:34 Bind (out)  [244895464]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:34 Bind (out)  [244895464]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:34 Bind (out)  [244895464]  bind function                  session #
+    '1'
+Time: 15:41:34 Prepare     [244877076]  OCIStmtPrepare                 session #
+    SELECT SUM(NVL(PCMETARCA.VLVENDAPREV,0)) VLVENDAPREV,
+           SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+           SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+           SUM(NVL(PCMETARCA.NUMCLIPOS,0))  NUMCLIPOS
+    FROM PCMETARCA, PCUSUARI
+     WHERE PCMETARCA.CODUSUR = PCUSUARI.CODUSUR AND PCMETARCA.DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY') AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+     AND PCMETARCA.CODUSUR = :CODUSUR
+     AND PCMETARCA.CODFILIAL = :CODFILIAL
+Time: 15:41:34 Bind (in)   [244877076]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:34 Bind (in)   [244877076]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:34 Bind (in)   [244877076]  bind function                  session #
+    1049.000000
+Time: 15:41:34 Bind (in)   [244877076]  bind function                  session #
+    '1'
+Time: 15:41:34 Execute     [244877076]  OCIStmtExecute                 session #2
+    SELECT SUM(NVL(PCMETARCA.VLVENDAPREV,0)) VLVENDAPREV,
+           SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+           SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+           SUM(NVL(PCMETARCA.NUMCLIPOS,0))  NUMCLIPOS
+    FROM PCMETARCA, PCUSUARI
+     WHERE PCMETARCA.CODUSUR = PCUSUARI.CODUSUR AND PCMETARCA.DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY') AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+     AND PCMETARCA.CODUSUR = :CODUSUR
+     AND PCMETARCA.CODFILIAL = :CODFILIAL
+Time: 15:41:34 Bind (out)  [244877076]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:34 Bind (out)  [244877076]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:34 Bind (out)  [244877076]  bind function                  session #
+    1049.000000
+Time: 15:41:34 Bind (out)  [244877076]  bind function                  session #
+    '1'
+Time: 15:41:34 Prepare     [247835892]  OCIStmtPrepare                 session #
+    UPDATE PCUSUARI SET VLVENDAPREV = :VLVENDAPREV,
+                        QTITENSPEDPREV = :QTITENSPEDPREV,
+                        QTPEDPREV = :QTPEDPREV,
+                        NUMCLIPOS = :NUMCLIPOS
+    WHERE CODUSUR =:CODUSUR
+Time: 15:41:34 Bind (in)   [247835892]  bind function                  session #
+    131000.000000
+Time: 15:41:34 Bind (in)   [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:34 Bind (in)   [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:34 Bind (in)   [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:34 Bind (in)   [247835892]  bind function                  session #
+    1049.000000
+Time: 15:41:34 Execute     [247835892]  OCIStmtExecute                 session #2
+    UPDATE PCUSUARI SET VLVENDAPREV = :VLVENDAPREV,
+                        QTITENSPEDPREV = :QTITENSPEDPREV,
+                        QTPEDPREV = :QTPEDPREV,
+                        NUMCLIPOS = :NUMCLIPOS
+    WHERE CODUSUR =:CODUSUR
+Time: 15:41:34 Bind (out)  [247835892]  bind function                  session #
+    131000.000000
+Time: 15:41:34 Bind (out)  [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:34 Bind (out)  [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:34 Bind (out)  [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:34 Bind (out)  [247835892]  bind function                  session #
+    1049.000000
+Time: 15:41:34 Prepare     [244881220]  OCIStmtPrepare                 session #
+    SELECT PCMETARCA.DATA, 
+                  TO_CHAR(PCMETARCA.DATA, 'DD') DIA, 
+                   TO_CHAR(PCMETARCA.DATA, 'MM') MES,  
+                   NVL(PCMETARCA.PERVENDAPREV,0) PERVENDAPREV, 
+                   NVL(PCMETARCA.VLVENDAPREV,0) VLVENDAPREV,
+                   PCMETARCA.CODUSUR, 
+                   PCMETARCA.CODFILIAL, 
+                   NVL(PCMETARCA.QTPEDPREV,0) QTPEDPREV,
+                   NVL(PCMETARCA.QTITENSPEDPREV,0) QTITENSPEDPREV,
+                   NVL(PCMETARCA.NUMCLIPOS,0) NUMCLIPOS
+    FROM PCMETARCA
+    WHERE DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND PCMETARCA.CODFILIAL = :CODFILIAL
+      AND PCMETARCA.CODUSUR = :CODUSUR
+    ORDER BY MES, DIA
+Time: 15:41:34 Bind (in)   [244881220]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:34 Bind (in)   [244881220]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:34 Bind (in)   [244881220]  bind function                  session #
+    '1'
+Time: 15:41:34 Bind (in)   [244881220]  bind function                  session #
+    1052.000000
+Time: 15:41:34 Execute     [244881220]  OCIStmtExecute                 session #2
+    SELECT PCMETARCA.DATA, 
+                  TO_CHAR(PCMETARCA.DATA, 'DD') DIA, 
+                   TO_CHAR(PCMETARCA.DATA, 'MM') MES,  
+                   NVL(PCMETARCA.PERVENDAPREV,0) PERVENDAPREV, 
+                   NVL(PCMETARCA.VLVENDAPREV,0) VLVENDAPREV,
+                   PCMETARCA.CODUSUR, 
+                   PCMETARCA.CODFILIAL, 
+                   NVL(PCMETARCA.QTPEDPREV,0) QTPEDPREV,
+                   NVL(PCMETARCA.QTITENSPEDPREV,0) QTITENSPEDPREV,
+                   NVL(PCMETARCA.NUMCLIPOS,0) NUMCLIPOS
+    FROM PCMETARCA
+    WHERE DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND PCMETARCA.CODFILIAL = :CODFILIAL
+      AND PCMETARCA.CODUSUR = :CODUSUR
+    ORDER BY MES, DIA
+Time: 15:41:34 Bind (out)  [244881220]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:34 Bind (out)  [244881220]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:34 Bind (out)  [244881220]  bind function                  session #
+    '1'
+Time: 15:41:34 Bind (out)  [244881220]  bind function                  session #
+    1052.000000
+Time: 15:41:34 Prepare     [244895464]  OCIStmtPrepare                 session #
+    SELECT SUM(NVL(VLVENDAPREV,0)) AS VLVENDAPREV,
+                   SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+                   SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+                   SUM(NVL(PCMETARCA.NUMCLIPOS,0)) NUMCLIPOS,
+                   COUNT(DATA) NDIAS
+    FROM PCMETARCA
+    WHERE CODUSUR = :CODUSUR
+      AND DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND CODFILIAL = :CODFILIAL
+Time: 15:41:35 Bind (in)   [244895464]  bind function                  session #
+    1052.000000
+Time: 15:41:35 Bind (in)   [244895464]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:35 Bind (in)   [244895464]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:35 Bind (in)   [244895464]  bind function                  session #
+    '1'
+Time: 15:41:35 Execute     [244895464]  OCIStmtExecute                 session #2
+    SELECT SUM(NVL(VLVENDAPREV,0)) AS VLVENDAPREV,
+                   SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+                   SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+                   SUM(NVL(PCMETARCA.NUMCLIPOS,0)) NUMCLIPOS,
+                   COUNT(DATA) NDIAS
+    FROM PCMETARCA
+    WHERE CODUSUR = :CODUSUR
+      AND DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND CODFILIAL = :CODFILIAL
+Time: 15:41:35 Bind (out)  [244895464]  bind function                  session #
+    1052.000000
+Time: 15:41:35 Bind (out)  [244895464]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:35 Bind (out)  [244895464]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:35 Bind (out)  [244895464]  bind function                  session #
+    '1'
+Time: 15:41:35 Prepare     [244877076]  OCIStmtPrepare                 session #
+    SELECT SUM(NVL(PCMETARCA.VLVENDAPREV,0)) VLVENDAPREV,
+           SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+           SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+           SUM(NVL(PCMETARCA.NUMCLIPOS,0))  NUMCLIPOS
+    FROM PCMETARCA, PCUSUARI
+     WHERE PCMETARCA.CODUSUR = PCUSUARI.CODUSUR AND PCMETARCA.DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY') AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+     AND PCMETARCA.CODUSUR = :CODUSUR
+     AND PCMETARCA.CODFILIAL = :CODFILIAL
+Time: 15:41:35 Bind (in)   [244877076]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:35 Bind (in)   [244877076]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:35 Bind (in)   [244877076]  bind function                  session #
+    1052.000000
+Time: 15:41:35 Bind (in)   [244877076]  bind function                  session #
+    '1'
+Time: 15:41:35 Execute     [244877076]  OCIStmtExecute                 session #2
+    SELECT SUM(NVL(PCMETARCA.VLVENDAPREV,0)) VLVENDAPREV,
+           SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+           SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+           SUM(NVL(PCMETARCA.NUMCLIPOS,0))  NUMCLIPOS
+    FROM PCMETARCA, PCUSUARI
+     WHERE PCMETARCA.CODUSUR = PCUSUARI.CODUSUR AND PCMETARCA.DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY') AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+     AND PCMETARCA.CODUSUR = :CODUSUR
+     AND PCMETARCA.CODFILIAL = :CODFILIAL
+Time: 15:41:35 Bind (out)  [244877076]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:35 Bind (out)  [244877076]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:35 Bind (out)  [244877076]  bind function                  session #
+    1052.000000
+Time: 15:41:35 Bind (out)  [244877076]  bind function                  session #
+    '1'
+Time: 15:41:35 Prepare     [247835892]  OCIStmtPrepare                 session #
+    UPDATE PCUSUARI SET VLVENDAPREV = :VLVENDAPREV,
+                        QTITENSPEDPREV = :QTITENSPEDPREV,
+                        QTPEDPREV = :QTPEDPREV,
+                        NUMCLIPOS = :NUMCLIPOS
+    WHERE CODUSUR =:CODUSUR
+Time: 15:41:35 Bind (in)   [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:35 Bind (in)   [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:35 Bind (in)   [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:35 Bind (in)   [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:35 Bind (in)   [247835892]  bind function                  session #
+    1052.000000
+Time: 15:41:35 Execute     [247835892]  OCIStmtExecute                 session #2
+    UPDATE PCUSUARI SET VLVENDAPREV = :VLVENDAPREV,
+                        QTITENSPEDPREV = :QTITENSPEDPREV,
+                        QTPEDPREV = :QTPEDPREV,
+                        NUMCLIPOS = :NUMCLIPOS
+    WHERE CODUSUR =:CODUSUR
+Time: 15:41:35 Bind (out)  [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:35 Bind (out)  [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:35 Bind (out)  [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:35 Bind (out)  [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:35 Bind (out)  [247835892]  bind function                  session #
+    1052.000000
+Time: 15:41:35 Prepare     [244881220]  OCIStmtPrepare                 session #
+    SELECT PCMETARCA.DATA, 
+                  TO_CHAR(PCMETARCA.DATA, 'DD') DIA, 
+                   TO_CHAR(PCMETARCA.DATA, 'MM') MES,  
+                   NVL(PCMETARCA.PERVENDAPREV,0) PERVENDAPREV, 
+                   NVL(PCMETARCA.VLVENDAPREV,0) VLVENDAPREV,
+                   PCMETARCA.CODUSUR, 
+                   PCMETARCA.CODFILIAL, 
+                   NVL(PCMETARCA.QTPEDPREV,0) QTPEDPREV,
+                   NVL(PCMETARCA.QTITENSPEDPREV,0) QTITENSPEDPREV,
+                   NVL(PCMETARCA.NUMCLIPOS,0) NUMCLIPOS
+    FROM PCMETARCA
+    WHERE DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND PCMETARCA.CODFILIAL = :CODFILIAL
+      AND PCMETARCA.CODUSUR = :CODUSUR
+    ORDER BY MES, DIA
+Time: 15:41:35 Bind (in)   [244881220]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:35 Bind (in)   [244881220]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:35 Bind (in)   [244881220]  bind function                  session #
+    '1'
+Time: 15:41:35 Bind (in)   [244881220]  bind function                  session #
+    1060.000000
+Time: 15:41:35 Execute     [244881220]  OCIStmtExecute                 session #2
+    SELECT PCMETARCA.DATA, 
+                  TO_CHAR(PCMETARCA.DATA, 'DD') DIA, 
+                   TO_CHAR(PCMETARCA.DATA, 'MM') MES,  
+                   NVL(PCMETARCA.PERVENDAPREV,0) PERVENDAPREV, 
+                   NVL(PCMETARCA.VLVENDAPREV,0) VLVENDAPREV,
+                   PCMETARCA.CODUSUR, 
+                   PCMETARCA.CODFILIAL, 
+                   NVL(PCMETARCA.QTPEDPREV,0) QTPEDPREV,
+                   NVL(PCMETARCA.QTITENSPEDPREV,0) QTITENSPEDPREV,
+                   NVL(PCMETARCA.NUMCLIPOS,0) NUMCLIPOS
+    FROM PCMETARCA
+    WHERE DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND PCMETARCA.CODFILIAL = :CODFILIAL
+      AND PCMETARCA.CODUSUR = :CODUSUR
+    ORDER BY MES, DIA
+Time: 15:41:35 Bind (out)  [244881220]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:35 Bind (out)  [244881220]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:35 Bind (out)  [244881220]  bind function                  session #
+    '1'
+Time: 15:41:35 Bind (out)  [244881220]  bind function                  session #
+    1060.000000
+Time: 15:41:35 Prepare     [244895464]  OCIStmtPrepare                 session #
+    SELECT SUM(NVL(VLVENDAPREV,0)) AS VLVENDAPREV,
+                   SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+                   SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+                   SUM(NVL(PCMETARCA.NUMCLIPOS,0)) NUMCLIPOS,
+                   COUNT(DATA) NDIAS
+    FROM PCMETARCA
+    WHERE CODUSUR = :CODUSUR
+      AND DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND CODFILIAL = :CODFILIAL
+Time: 15:41:35 Bind (in)   [244895464]  bind function                  session #
+    1060.000000
+Time: 15:41:35 Bind (in)   [244895464]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:35 Bind (in)   [244895464]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:35 Bind (in)   [244895464]  bind function                  session #
+    '1'
+Time: 15:41:35 Execute     [244895464]  OCIStmtExecute                 session #2
+    SELECT SUM(NVL(VLVENDAPREV,0)) AS VLVENDAPREV,
+                   SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+                   SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+                   SUM(NVL(PCMETARCA.NUMCLIPOS,0)) NUMCLIPOS,
+                   COUNT(DATA) NDIAS
+    FROM PCMETARCA
+    WHERE CODUSUR = :CODUSUR
+      AND DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND CODFILIAL = :CODFILIAL
+Time: 15:41:35 Bind (out)  [244895464]  bind function                  session #
+    1060.000000
+Time: 15:41:35 Bind (out)  [244895464]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:35 Bind (out)  [244895464]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:35 Bind (out)  [244895464]  bind function                  session #
+    '1'
+Time: 15:41:36 Prepare     [244877076]  OCIStmtPrepare                 session #
+    SELECT SUM(NVL(PCMETARCA.VLVENDAPREV,0)) VLVENDAPREV,
+           SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+           SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+           SUM(NVL(PCMETARCA.NUMCLIPOS,0))  NUMCLIPOS
+    FROM PCMETARCA, PCUSUARI
+     WHERE PCMETARCA.CODUSUR = PCUSUARI.CODUSUR AND PCMETARCA.DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY') AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+     AND PCMETARCA.CODUSUR = :CODUSUR
+     AND PCMETARCA.CODFILIAL = :CODFILIAL
+Time: 15:41:36 Bind (in)   [244877076]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:36 Bind (in)   [244877076]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:36 Bind (in)   [244877076]  bind function                  session #
+    1060.000000
+Time: 15:41:36 Bind (in)   [244877076]  bind function                  session #
+    '1'
+Time: 15:41:36 Execute     [244877076]  OCIStmtExecute                 session #2
+    SELECT SUM(NVL(PCMETARCA.VLVENDAPREV,0)) VLVENDAPREV,
+           SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+           SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+           SUM(NVL(PCMETARCA.NUMCLIPOS,0))  NUMCLIPOS
+    FROM PCMETARCA, PCUSUARI
+     WHERE PCMETARCA.CODUSUR = PCUSUARI.CODUSUR AND PCMETARCA.DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY') AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+     AND PCMETARCA.CODUSUR = :CODUSUR
+     AND PCMETARCA.CODFILIAL = :CODFILIAL
+Time: 15:41:36 Bind (out)  [244877076]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:36 Bind (out)  [244877076]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:36 Bind (out)  [244877076]  bind function                  session #
+    1060.000000
+Time: 15:41:36 Bind (out)  [244877076]  bind function                  session #
+    '1'
+Time: 15:41:36 Prepare     [247835892]  OCIStmtPrepare                 session #
+    UPDATE PCUSUARI SET VLVENDAPREV = :VLVENDAPREV,
+                        QTITENSPEDPREV = :QTITENSPEDPREV,
+                        QTPEDPREV = :QTPEDPREV,
+                        NUMCLIPOS = :NUMCLIPOS
+    WHERE CODUSUR =:CODUSUR
+Time: 15:41:36 Bind (in)   [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:36 Bind (in)   [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:36 Bind (in)   [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:36 Bind (in)   [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:36 Bind (in)   [247835892]  bind function                  session #
+    1060.000000
+Time: 15:41:36 Execute     [247835892]  OCIStmtExecute                 session #2
+    UPDATE PCUSUARI SET VLVENDAPREV = :VLVENDAPREV,
+                        QTITENSPEDPREV = :QTITENSPEDPREV,
+                        QTPEDPREV = :QTPEDPREV,
+                        NUMCLIPOS = :NUMCLIPOS
+    WHERE CODUSUR =:CODUSUR
+Time: 15:41:36 Bind (out)  [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:36 Bind (out)  [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:36 Bind (out)  [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:36 Bind (out)  [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:36 Bind (out)  [247835892]  bind function                  session #
+    1060.000000
+Time: 15:41:36 Prepare     [244881220]  OCIStmtPrepare                 session #
+    SELECT PCMETARCA.DATA, 
+                  TO_CHAR(PCMETARCA.DATA, 'DD') DIA, 
+                   TO_CHAR(PCMETARCA.DATA, 'MM') MES,  
+                   NVL(PCMETARCA.PERVENDAPREV,0) PERVENDAPREV, 
+                   NVL(PCMETARCA.VLVENDAPREV,0) VLVENDAPREV,
+                   PCMETARCA.CODUSUR, 
+                   PCMETARCA.CODFILIAL, 
+                   NVL(PCMETARCA.QTPEDPREV,0) QTPEDPREV,
+                   NVL(PCMETARCA.QTITENSPEDPREV,0) QTITENSPEDPREV,
+                   NVL(PCMETARCA.NUMCLIPOS,0) NUMCLIPOS
+    FROM PCMETARCA
+    WHERE DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND PCMETARCA.CODFILIAL = :CODFILIAL
+      AND PCMETARCA.CODUSUR = :CODUSUR
+    ORDER BY MES, DIA
+Time: 15:41:36 Bind (in)   [244881220]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:36 Bind (in)   [244881220]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:36 Bind (in)   [244881220]  bind function                  session #
+    '1'
+Time: 15:41:36 Bind (in)   [244881220]  bind function                  session #
+    1086.000000
+Time: 15:41:36 Execute     [244881220]  OCIStmtExecute                 session #2
+    SELECT PCMETARCA.DATA, 
+                  TO_CHAR(PCMETARCA.DATA, 'DD') DIA, 
+                   TO_CHAR(PCMETARCA.DATA, 'MM') MES,  
+                   NVL(PCMETARCA.PERVENDAPREV,0) PERVENDAPREV, 
+                   NVL(PCMETARCA.VLVENDAPREV,0) VLVENDAPREV,
+                   PCMETARCA.CODUSUR, 
+                   PCMETARCA.CODFILIAL, 
+                   NVL(PCMETARCA.QTPEDPREV,0) QTPEDPREV,
+                   NVL(PCMETARCA.QTITENSPEDPREV,0) QTITENSPEDPREV,
+                   NVL(PCMETARCA.NUMCLIPOS,0) NUMCLIPOS
+    FROM PCMETARCA
+    WHERE DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND PCMETARCA.CODFILIAL = :CODFILIAL
+      AND PCMETARCA.CODUSUR = :CODUSUR
+    ORDER BY MES, DIA
+Time: 15:41:36 Bind (out)  [244881220]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:36 Bind (out)  [244881220]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:36 Bind (out)  [244881220]  bind function                  session #
+    '1'
+Time: 15:41:36 Bind (out)  [244881220]  bind function                  session #
+    1086.000000
+Time: 15:41:36 Prepare     [244895464]  OCIStmtPrepare                 session #
+    SELECT SUM(NVL(VLVENDAPREV,0)) AS VLVENDAPREV,
+                   SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+                   SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+                   SUM(NVL(PCMETARCA.NUMCLIPOS,0)) NUMCLIPOS,
+                   COUNT(DATA) NDIAS
+    FROM PCMETARCA
+    WHERE CODUSUR = :CODUSUR
+      AND DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND CODFILIAL = :CODFILIAL
+Time: 15:41:36 Bind (in)   [244895464]  bind function                  session #
+    1086.000000
+Time: 15:41:36 Bind (in)   [244895464]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:36 Bind (in)   [244895464]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:36 Bind (in)   [244895464]  bind function                  session #
+    '1'
+Time: 15:41:36 Execute     [244895464]  OCIStmtExecute                 session #2
+    SELECT SUM(NVL(VLVENDAPREV,0)) AS VLVENDAPREV,
+                   SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+                   SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+                   SUM(NVL(PCMETARCA.NUMCLIPOS,0)) NUMCLIPOS,
+                   COUNT(DATA) NDIAS
+    FROM PCMETARCA
+    WHERE CODUSUR = :CODUSUR
+      AND DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND CODFILIAL = :CODFILIAL
+Time: 15:41:36 Bind (out)  [244895464]  bind function                  session #
+    1086.000000
+Time: 15:41:36 Bind (out)  [244895464]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:36 Bind (out)  [244895464]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:36 Bind (out)  [244895464]  bind function                  session #
+    '1'
+Time: 15:41:36 Prepare     [244877076]  OCIStmtPrepare                 session #
+    SELECT SUM(NVL(PCMETARCA.VLVENDAPREV,0)) VLVENDAPREV,
+           SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+           SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+           SUM(NVL(PCMETARCA.NUMCLIPOS,0))  NUMCLIPOS
+    FROM PCMETARCA, PCUSUARI
+     WHERE PCMETARCA.CODUSUR = PCUSUARI.CODUSUR AND PCMETARCA.DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY') AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+     AND PCMETARCA.CODUSUR = :CODUSUR
+     AND PCMETARCA.CODFILIAL = :CODFILIAL
+Time: 15:41:36 Bind (in)   [244877076]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:36 Bind (in)   [244877076]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:36 Bind (in)   [244877076]  bind function                  session #
+    1086.000000
+Time: 15:41:36 Bind (in)   [244877076]  bind function                  session #
+    '1'
+Time: 15:41:36 Execute     [244877076]  OCIStmtExecute                 session #2
+    SELECT SUM(NVL(PCMETARCA.VLVENDAPREV,0)) VLVENDAPREV,
+           SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+           SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+           SUM(NVL(PCMETARCA.NUMCLIPOS,0))  NUMCLIPOS
+    FROM PCMETARCA, PCUSUARI
+     WHERE PCMETARCA.CODUSUR = PCUSUARI.CODUSUR AND PCMETARCA.DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY') AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+     AND PCMETARCA.CODUSUR = :CODUSUR
+     AND PCMETARCA.CODFILIAL = :CODFILIAL
+Time: 15:41:36 Bind (out)  [244877076]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:36 Bind (out)  [244877076]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:36 Bind (out)  [244877076]  bind function                  session #
+    1086.000000
+Time: 15:41:36 Bind (out)  [244877076]  bind function                  session #
+    '1'
+Time: 15:41:37 Prepare     [247835892]  OCIStmtPrepare                 session #
+    UPDATE PCUSUARI SET VLVENDAPREV = :VLVENDAPREV,
+                        QTITENSPEDPREV = :QTITENSPEDPREV,
+                        QTPEDPREV = :QTPEDPREV,
+                        NUMCLIPOS = :NUMCLIPOS
+    WHERE CODUSUR =:CODUSUR
+Time: 15:41:37 Bind (in)   [247835892]  bind function                  session #
+    122000.000000
+Time: 15:41:37 Bind (in)   [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:37 Bind (in)   [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:37 Bind (in)   [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:37 Bind (in)   [247835892]  bind function                  session #
+    1086.000000
+Time: 15:41:37 Execute     [247835892]  OCIStmtExecute                 session #2
+    UPDATE PCUSUARI SET VLVENDAPREV = :VLVENDAPREV,
+                        QTITENSPEDPREV = :QTITENSPEDPREV,
+                        QTPEDPREV = :QTPEDPREV,
+                        NUMCLIPOS = :NUMCLIPOS
+    WHERE CODUSUR =:CODUSUR
+Time: 15:41:37 Bind (out)  [247835892]  bind function                  session #
+    122000.000000
+Time: 15:41:37 Bind (out)  [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:37 Bind (out)  [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:37 Bind (out)  [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:37 Bind (out)  [247835892]  bind function                  session #
+    1086.000000
+Time: 15:41:37 Prepare     [244881220]  OCIStmtPrepare                 session #
+    SELECT PCMETARCA.DATA, 
+                  TO_CHAR(PCMETARCA.DATA, 'DD') DIA, 
+                   TO_CHAR(PCMETARCA.DATA, 'MM') MES,  
+                   NVL(PCMETARCA.PERVENDAPREV,0) PERVENDAPREV, 
+                   NVL(PCMETARCA.VLVENDAPREV,0) VLVENDAPREV,
+                   PCMETARCA.CODUSUR, 
+                   PCMETARCA.CODFILIAL, 
+                   NVL(PCMETARCA.QTPEDPREV,0) QTPEDPREV,
+                   NVL(PCMETARCA.QTITENSPEDPREV,0) QTITENSPEDPREV,
+                   NVL(PCMETARCA.NUMCLIPOS,0) NUMCLIPOS
+    FROM PCMETARCA
+    WHERE DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND PCMETARCA.CODFILIAL = :CODFILIAL
+      AND PCMETARCA.CODUSUR = :CODUSUR
+    ORDER BY MES, DIA
+Time: 15:41:37 Bind (in)   [244881220]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:37 Bind (in)   [244881220]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:37 Bind (in)   [244881220]  bind function                  session #
+    '1'
+Time: 15:41:37 Bind (in)   [244881220]  bind function                  session #
+    1097.000000
+Time: 15:41:37 Execute     [244881220]  OCIStmtExecute                 session #2
+    SELECT PCMETARCA.DATA, 
+                  TO_CHAR(PCMETARCA.DATA, 'DD') DIA, 
+                   TO_CHAR(PCMETARCA.DATA, 'MM') MES,  
+                   NVL(PCMETARCA.PERVENDAPREV,0) PERVENDAPREV, 
+                   NVL(PCMETARCA.VLVENDAPREV,0) VLVENDAPREV,
+                   PCMETARCA.CODUSUR, 
+                   PCMETARCA.CODFILIAL, 
+                   NVL(PCMETARCA.QTPEDPREV,0) QTPEDPREV,
+                   NVL(PCMETARCA.QTITENSPEDPREV,0) QTITENSPEDPREV,
+                   NVL(PCMETARCA.NUMCLIPOS,0) NUMCLIPOS
+    FROM PCMETARCA
+    WHERE DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND PCMETARCA.CODFILIAL = :CODFILIAL
+      AND PCMETARCA.CODUSUR = :CODUSUR
+    ORDER BY MES, DIA
+Time: 15:41:37 Bind (out)  [244881220]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:37 Bind (out)  [244881220]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:37 Bind (out)  [244881220]  bind function                  session #
+    '1'
+Time: 15:41:37 Bind (out)  [244881220]  bind function                  session #
+    1097.000000
+Time: 15:41:37 Prepare     [244895464]  OCIStmtPrepare                 session #
+    SELECT SUM(NVL(VLVENDAPREV,0)) AS VLVENDAPREV,
+                   SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+                   SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+                   SUM(NVL(PCMETARCA.NUMCLIPOS,0)) NUMCLIPOS,
+                   COUNT(DATA) NDIAS
+    FROM PCMETARCA
+    WHERE CODUSUR = :CODUSUR
+      AND DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND CODFILIAL = :CODFILIAL
+Time: 15:41:37 Bind (in)   [244895464]  bind function                  session #
+    1097.000000
+Time: 15:41:37 Bind (in)   [244895464]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:37 Bind (in)   [244895464]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:37 Bind (in)   [244895464]  bind function                  session #
+    '1'
+Time: 15:41:37 Execute     [244895464]  OCIStmtExecute                 session #2
+    SELECT SUM(NVL(VLVENDAPREV,0)) AS VLVENDAPREV,
+                   SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+                   SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+                   SUM(NVL(PCMETARCA.NUMCLIPOS,0)) NUMCLIPOS,
+                   COUNT(DATA) NDIAS
+    FROM PCMETARCA
+    WHERE CODUSUR = :CODUSUR
+      AND DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND CODFILIAL = :CODFILIAL
+Time: 15:41:37 Bind (out)  [244895464]  bind function                  session #
+    1097.000000
+Time: 15:41:37 Bind (out)  [244895464]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:37 Bind (out)  [244895464]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:37 Bind (out)  [244895464]  bind function                  session #
+    '1'
+Time: 15:41:37 Prepare     [244877076]  OCIStmtPrepare                 session #
+    SELECT SUM(NVL(PCMETARCA.VLVENDAPREV,0)) VLVENDAPREV,
+           SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+           SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+           SUM(NVL(PCMETARCA.NUMCLIPOS,0))  NUMCLIPOS
+    FROM PCMETARCA, PCUSUARI
+     WHERE PCMETARCA.CODUSUR = PCUSUARI.CODUSUR AND PCMETARCA.DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY') AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+     AND PCMETARCA.CODUSUR = :CODUSUR
+     AND PCMETARCA.CODFILIAL = :CODFILIAL
+Time: 15:41:37 Bind (in)   [244877076]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:37 Bind (in)   [244877076]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:37 Bind (in)   [244877076]  bind function                  session #
+    1097.000000
+Time: 15:41:37 Bind (in)   [244877076]  bind function                  session #
+    '1'
+Time: 15:41:37 Execute     [244877076]  OCIStmtExecute                 session #2
+    SELECT SUM(NVL(PCMETARCA.VLVENDAPREV,0)) VLVENDAPREV,
+           SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+           SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+           SUM(NVL(PCMETARCA.NUMCLIPOS,0))  NUMCLIPOS
+    FROM PCMETARCA, PCUSUARI
+     WHERE PCMETARCA.CODUSUR = PCUSUARI.CODUSUR AND PCMETARCA.DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY') AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+     AND PCMETARCA.CODUSUR = :CODUSUR
+     AND PCMETARCA.CODFILIAL = :CODFILIAL
+Time: 15:41:37 Bind (out)  [244877076]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:37 Bind (out)  [244877076]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:37 Bind (out)  [244877076]  bind function                  session #
+    1097.000000
+Time: 15:41:37 Bind (out)  [244877076]  bind function                  session #
+    '1'
+Time: 15:41:37 Prepare     [247835892]  OCIStmtPrepare                 session #
+    UPDATE PCUSUARI SET VLVENDAPREV = :VLVENDAPREV,
+                        QTITENSPEDPREV = :QTITENSPEDPREV,
+                        QTPEDPREV = :QTPEDPREV,
+                        NUMCLIPOS = :NUMCLIPOS
+    WHERE CODUSUR =:CODUSUR
+Time: 15:41:37 Bind (in)   [247835892]  bind function                  session #
+    129300.000000
+Time: 15:41:37 Bind (in)   [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:37 Bind (in)   [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:37 Bind (in)   [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:37 Bind (in)   [247835892]  bind function                  session #
+    1097.000000
+Time: 15:41:37 Execute     [247835892]  OCIStmtExecute                 session #2
+    UPDATE PCUSUARI SET VLVENDAPREV = :VLVENDAPREV,
+                        QTITENSPEDPREV = :QTITENSPEDPREV,
+                        QTPEDPREV = :QTPEDPREV,
+                        NUMCLIPOS = :NUMCLIPOS
+    WHERE CODUSUR =:CODUSUR
+Time: 15:41:37 Bind (out)  [247835892]  bind function                  session #
+    129300.000000
+Time: 15:41:37 Bind (out)  [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:37 Bind (out)  [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:37 Bind (out)  [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:37 Bind (out)  [247835892]  bind function                  session #
+    1097.000000
+Time: 15:41:37 Prepare     [244881220]  OCIStmtPrepare                 session #
+    SELECT PCMETARCA.DATA, 
+                  TO_CHAR(PCMETARCA.DATA, 'DD') DIA, 
+                   TO_CHAR(PCMETARCA.DATA, 'MM') MES,  
+                   NVL(PCMETARCA.PERVENDAPREV,0) PERVENDAPREV, 
+                   NVL(PCMETARCA.VLVENDAPREV,0) VLVENDAPREV,
+                   PCMETARCA.CODUSUR, 
+                   PCMETARCA.CODFILIAL, 
+                   NVL(PCMETARCA.QTPEDPREV,0) QTPEDPREV,
+                   NVL(PCMETARCA.QTITENSPEDPREV,0) QTITENSPEDPREV,
+                   NVL(PCMETARCA.NUMCLIPOS,0) NUMCLIPOS
+    FROM PCMETARCA
+    WHERE DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND PCMETARCA.CODFILIAL = :CODFILIAL
+      AND PCMETARCA.CODUSUR = :CODUSUR
+    ORDER BY MES, DIA
+Time: 15:41:38 Bind (in)   [244881220]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:38 Bind (in)   [244881220]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:38 Bind (in)   [244881220]  bind function                  session #
+    '1'
+Time: 15:41:38 Bind (in)   [244881220]  bind function                  session #
+    1135.000000
+Time: 15:41:38 Execute     [244881220]  OCIStmtExecute                 session #2
+    SELECT PCMETARCA.DATA, 
+                  TO_CHAR(PCMETARCA.DATA, 'DD') DIA, 
+                   TO_CHAR(PCMETARCA.DATA, 'MM') MES,  
+                   NVL(PCMETARCA.PERVENDAPREV,0) PERVENDAPREV, 
+                   NVL(PCMETARCA.VLVENDAPREV,0) VLVENDAPREV,
+                   PCMETARCA.CODUSUR, 
+                   PCMETARCA.CODFILIAL, 
+                   NVL(PCMETARCA.QTPEDPREV,0) QTPEDPREV,
+                   NVL(PCMETARCA.QTITENSPEDPREV,0) QTITENSPEDPREV,
+                   NVL(PCMETARCA.NUMCLIPOS,0) NUMCLIPOS
+    FROM PCMETARCA
+    WHERE DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND PCMETARCA.CODFILIAL = :CODFILIAL
+      AND PCMETARCA.CODUSUR = :CODUSUR
+    ORDER BY MES, DIA
+Time: 15:41:38 Bind (out)  [244881220]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:38 Bind (out)  [244881220]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:38 Bind (out)  [244881220]  bind function                  session #
+    '1'
+Time: 15:41:38 Bind (out)  [244881220]  bind function                  session #
+    1135.000000
+Time: 15:41:38 Prepare     [244895464]  OCIStmtPrepare                 session #
+    SELECT SUM(NVL(VLVENDAPREV,0)) AS VLVENDAPREV,
+                   SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+                   SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+                   SUM(NVL(PCMETARCA.NUMCLIPOS,0)) NUMCLIPOS,
+                   COUNT(DATA) NDIAS
+    FROM PCMETARCA
+    WHERE CODUSUR = :CODUSUR
+      AND DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND CODFILIAL = :CODFILIAL
+Time: 15:41:38 Bind (in)   [244895464]  bind function                  session #
+    1135.000000
+Time: 15:41:38 Bind (in)   [244895464]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:38 Bind (in)   [244895464]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:38 Bind (in)   [244895464]  bind function                  session #
+    '1'
+Time: 15:41:38 Execute     [244895464]  OCIStmtExecute                 session #2
+    SELECT SUM(NVL(VLVENDAPREV,0)) AS VLVENDAPREV,
+                   SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+                   SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+                   SUM(NVL(PCMETARCA.NUMCLIPOS,0)) NUMCLIPOS,
+                   COUNT(DATA) NDIAS
+    FROM PCMETARCA
+    WHERE CODUSUR = :CODUSUR
+      AND DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND CODFILIAL = :CODFILIAL
+Time: 15:41:38 Bind (out)  [244895464]  bind function                  session #
+    1135.000000
+Time: 15:41:38 Bind (out)  [244895464]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:38 Bind (out)  [244895464]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:38 Bind (out)  [244895464]  bind function                  session #
+    '1'
+Time: 15:41:38 Prepare     [244877076]  OCIStmtPrepare                 session #
+    SELECT SUM(NVL(PCMETARCA.VLVENDAPREV,0)) VLVENDAPREV,
+           SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+           SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+           SUM(NVL(PCMETARCA.NUMCLIPOS,0))  NUMCLIPOS
+    FROM PCMETARCA, PCUSUARI
+     WHERE PCMETARCA.CODUSUR = PCUSUARI.CODUSUR AND PCMETARCA.DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY') AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+     AND PCMETARCA.CODUSUR = :CODUSUR
+     AND PCMETARCA.CODFILIAL = :CODFILIAL
+Time: 15:41:38 Bind (in)   [244877076]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:38 Bind (in)   [244877076]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:38 Bind (in)   [244877076]  bind function                  session #
+    1135.000000
+Time: 15:41:38 Bind (in)   [244877076]  bind function                  session #
+    '1'
+Time: 15:41:38 Execute     [244877076]  OCIStmtExecute                 session #2
+    SELECT SUM(NVL(PCMETARCA.VLVENDAPREV,0)) VLVENDAPREV,
+           SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+           SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+           SUM(NVL(PCMETARCA.NUMCLIPOS,0))  NUMCLIPOS
+    FROM PCMETARCA, PCUSUARI
+     WHERE PCMETARCA.CODUSUR = PCUSUARI.CODUSUR AND PCMETARCA.DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY') AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+     AND PCMETARCA.CODUSUR = :CODUSUR
+     AND PCMETARCA.CODFILIAL = :CODFILIAL
+Time: 15:41:38 Bind (out)  [244877076]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:38 Bind (out)  [244877076]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:38 Bind (out)  [244877076]  bind function                  session #
+    1135.000000
+Time: 15:41:38 Bind (out)  [244877076]  bind function                  session #
+    '1'
+Time: 15:41:38 Prepare     [247835892]  OCIStmtPrepare                 session #
+    UPDATE PCUSUARI SET VLVENDAPREV = :VLVENDAPREV,
+                        QTITENSPEDPREV = :QTITENSPEDPREV,
+                        QTPEDPREV = :QTPEDPREV,
+                        NUMCLIPOS = :NUMCLIPOS
+    WHERE CODUSUR =:CODUSUR
+Time: 15:41:38 Bind (in)   [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:38 Bind (in)   [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:38 Bind (in)   [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:38 Bind (in)   [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:38 Bind (in)   [247835892]  bind function                  session #
+    1135.000000
+Time: 15:41:38 Execute     [247835892]  OCIStmtExecute                 session #2
+    UPDATE PCUSUARI SET VLVENDAPREV = :VLVENDAPREV,
+                        QTITENSPEDPREV = :QTITENSPEDPREV,
+                        QTPEDPREV = :QTPEDPREV,
+                        NUMCLIPOS = :NUMCLIPOS
+    WHERE CODUSUR =:CODUSUR
+Time: 15:41:38 Bind (out)  [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:38 Bind (out)  [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:38 Bind (out)  [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:38 Bind (out)  [247835892]  bind function                  session #
+    0.000000
+Time: 15:41:38 Bind (out)  [247835892]  bind function                  session #
+    1135.000000
+Time: 15:41:38 Prepare     [244881220]  OCIStmtPrepare                 session #
+    SELECT PCMETARCA.DATA, 
+                  TO_CHAR(PCMETARCA.DATA, 'DD') DIA, 
+                   TO_CHAR(PCMETARCA.DATA, 'MM') MES,  
+                   NVL(PCMETARCA.PERVENDAPREV,0) PERVENDAPREV, 
+                   NVL(PCMETARCA.VLVENDAPREV,0) VLVENDAPREV,
+                   PCMETARCA.CODUSUR, 
+                   PCMETARCA.CODFILIAL, 
+                   NVL(PCMETARCA.QTPEDPREV,0) QTPEDPREV,
+                   NVL(PCMETARCA.QTITENSPEDPREV,0) QTITENSPEDPREV,
+                   NVL(PCMETARCA.NUMCLIPOS,0) NUMCLIPOS
+    FROM PCMETARCA
+    WHERE DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND PCMETARCA.CODFILIAL = :CODFILIAL
+      AND PCMETARCA.CODUSUR = :CODUSUR
+    ORDER BY MES, DIA
+Time: 15:41:38 Bind (in)   [244881220]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:38 Bind (in)   [244881220]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:38 Bind (in)   [244881220]  bind function                  session #
+    '1'
+Time: 15:41:38 Bind (in)   [244881220]  bind function                  session #
+    1135.000000
+Time: 15:41:38 Execute     [244881220]  OCIStmtExecute                 session #2
+    SELECT PCMETARCA.DATA, 
+                  TO_CHAR(PCMETARCA.DATA, 'DD') DIA, 
+                   TO_CHAR(PCMETARCA.DATA, 'MM') MES,  
+                   NVL(PCMETARCA.PERVENDAPREV,0) PERVENDAPREV, 
+                   NVL(PCMETARCA.VLVENDAPREV,0) VLVENDAPREV,
+                   PCMETARCA.CODUSUR, 
+                   PCMETARCA.CODFILIAL, 
+                   NVL(PCMETARCA.QTPEDPREV,0) QTPEDPREV,
+                   NVL(PCMETARCA.QTITENSPEDPREV,0) QTITENSPEDPREV,
+                   NVL(PCMETARCA.NUMCLIPOS,0) NUMCLIPOS
+    FROM PCMETARCA
+    WHERE DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND PCMETARCA.CODFILIAL = :CODFILIAL
+      AND PCMETARCA.CODUSUR = :CODUSUR
+    ORDER BY MES, DIA
+Time: 15:41:38 Bind (out)  [244881220]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:38 Bind (out)  [244881220]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:38 Bind (out)  [244881220]  bind function                  session #
+    '1'
+Time: 15:41:38 Bind (out)  [244881220]  bind function                  session #
+    1135.000000
+Time: 15:41:38 Prepare     [244895464]  OCIStmtPrepare                 session #
+    SELECT SUM(NVL(VLVENDAPREV,0)) AS VLVENDAPREV,
+                   SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+                   SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+                   SUM(NVL(PCMETARCA.NUMCLIPOS,0)) NUMCLIPOS,
+                   COUNT(DATA) NDIAS
+    FROM PCMETARCA
+    WHERE CODUSUR = :CODUSUR
+      AND DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND CODFILIAL = :CODFILIAL
+Time: 15:41:39 Bind (in)   [244895464]  bind function                  session #
+    1135.000000
+Time: 15:41:39 Bind (in)   [244895464]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:39 Bind (in)   [244895464]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:39 Bind (in)   [244895464]  bind function                  session #
+    '1'
+Time: 15:41:39 Execute     [244895464]  OCIStmtExecute                 session #2
+    SELECT SUM(NVL(VLVENDAPREV,0)) AS VLVENDAPREV,
+                   SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+                   SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+                   SUM(NVL(PCMETARCA.NUMCLIPOS,0)) NUMCLIPOS,
+                   COUNT(DATA) NDIAS
+    FROM PCMETARCA
+    WHERE CODUSUR = :CODUSUR
+      AND DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND CODFILIAL = :CODFILIAL
+Time: 15:41:39 Bind (out)  [244895464]  bind function                  session #
+    1135.000000
+Time: 15:41:39 Bind (out)  [244895464]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:39 Bind (out)  [244895464]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:39 Bind (out)  [244895464]  bind function                  session #
+    '1'
+Time: 15:41:39 Transaction [0]          OCITransCommit                 session #2
+    Commit statement
+Time: 15:41:39 Prepare     [247962852]  OCIStmtPrepare                 session #
+    SELECT CODUSUR, NOME,
+           NVL(PERMETA,0) PERMETA,
+           NVL(VLVENDAPREV,0) VLVENDAPREV,
+           NVL(QTITENSPEDPREV,0) QTITENSPEDPREV,
+           NVL(QTPEDPREV,0) QTPEDPREV,
+           NVL(PCUSUARI.NUMCLIPOS,0) NUMCLIPOS
+    FROM PCUSUARI
+    WHERE CODSUPERVISOR = :CODSUPERVISOR
+      AND DTTERMINO IS NULL
+    ORDER BY CODUSUR
+Time: 15:41:39 Bind (in)   [247962852]  bind function                  session #
+    27.000000
+Time: 15:41:39 Execute     [247962852]  OCIStmtExecute                 session #2
+    SELECT CODUSUR, NOME,
+           NVL(PERMETA,0) PERMETA,
+           NVL(VLVENDAPREV,0) VLVENDAPREV,
+           NVL(QTITENSPEDPREV,0) QTITENSPEDPREV,
+           NVL(QTPEDPREV,0) QTPEDPREV,
+           NVL(PCUSUARI.NUMCLIPOS,0) NUMCLIPOS
+    FROM PCUSUARI
+    WHERE CODSUPERVISOR = :CODSUPERVISOR
+      AND DTTERMINO IS NULL
+    ORDER BY CODUSUR
+Time: 15:41:39 Bind (out)  [247962852]  bind function                  session #
+    27.000000
+Time: 15:41:39 Prepare     [244881220]  OCIStmtPrepare                 session #
+    SELECT PCMETARCA.DATA, 
+                  TO_CHAR(PCMETARCA.DATA, 'DD') DIA, 
+                   TO_CHAR(PCMETARCA.DATA, 'MM') MES,  
+                   NVL(PCMETARCA.PERVENDAPREV,0) PERVENDAPREV, 
+                   NVL(PCMETARCA.VLVENDAPREV,0) VLVENDAPREV,
+                   PCMETARCA.CODUSUR, 
+                   PCMETARCA.CODFILIAL, 
+                   NVL(PCMETARCA.QTPEDPREV,0) QTPEDPREV,
+                   NVL(PCMETARCA.QTITENSPEDPREV,0) QTITENSPEDPREV,
+                   NVL(PCMETARCA.NUMCLIPOS,0) NUMCLIPOS
+    FROM PCMETARCA
+    WHERE DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND PCMETARCA.CODFILIAL = :CODFILIAL
+      AND PCMETARCA.CODUSUR = :CODUSUR
+    ORDER BY MES, DIA
+Time: 15:41:39 Bind (in)   [244881220]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:39 Bind (in)   [244881220]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:39 Bind (in)   [244881220]  bind function                  session #
+    '1'
+Time: 15:41:39 Bind (in)   [244881220]  bind function                  session #
+    1028.000000
+Time: 15:41:39 Execute     [244881220]  OCIStmtExecute                 session #2
+    SELECT PCMETARCA.DATA, 
+                  TO_CHAR(PCMETARCA.DATA, 'DD') DIA, 
+                   TO_CHAR(PCMETARCA.DATA, 'MM') MES,  
+                   NVL(PCMETARCA.PERVENDAPREV,0) PERVENDAPREV, 
+                   NVL(PCMETARCA.VLVENDAPREV,0) VLVENDAPREV,
+                   PCMETARCA.CODUSUR, 
+                   PCMETARCA.CODFILIAL, 
+                   NVL(PCMETARCA.QTPEDPREV,0) QTPEDPREV,
+                   NVL(PCMETARCA.QTITENSPEDPREV,0) QTITENSPEDPREV,
+                   NVL(PCMETARCA.NUMCLIPOS,0) NUMCLIPOS
+    FROM PCMETARCA
+    WHERE DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND PCMETARCA.CODFILIAL = :CODFILIAL
+      AND PCMETARCA.CODUSUR = :CODUSUR
+    ORDER BY MES, DIA
+Time: 15:41:39 Bind (out)  [244881220]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:39 Bind (out)  [244881220]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:39 Bind (out)  [244881220]  bind function                  session #
+    '1'
+Time: 15:41:39 Bind (out)  [244881220]  bind function                  session #
+    1028.000000
+Time: 15:41:39 Prepare     [244895464]  OCIStmtPrepare                 session #
+    SELECT SUM(NVL(VLVENDAPREV,0)) AS VLVENDAPREV,
+                   SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+                   SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+                   SUM(NVL(PCMETARCA.NUMCLIPOS,0)) NUMCLIPOS,
+                   COUNT(DATA) NDIAS
+    FROM PCMETARCA
+    WHERE CODUSUR = :CODUSUR
+      AND DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND CODFILIAL = :CODFILIAL
+Time: 15:41:39 Bind (in)   [244895464]  bind function                  session #
+    1028.000000
+Time: 15:41:39 Bind (in)   [244895464]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:39 Bind (in)   [244895464]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:39 Bind (in)   [244895464]  bind function                  session #
+    '1'
+Time: 15:41:39 Execute     [244895464]  OCIStmtExecute                 session #2
+    SELECT SUM(NVL(VLVENDAPREV,0)) AS VLVENDAPREV,
+                   SUM(NVL(PCMETARCA.QTPEDPREV,0)) QTPEDPREV,
+                   SUM(NVL(PCMETARCA.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+                   SUM(NVL(PCMETARCA.NUMCLIPOS,0)) NUMCLIPOS,
+                   COUNT(DATA) NDIAS
+    FROM PCMETARCA
+    WHERE CODUSUR = :CODUSUR
+      AND DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND CODFILIAL = :CODFILIAL
+Time: 15:41:39 Bind (out)  [244895464]  bind function                  session #
+    1028.000000
+Time: 15:41:39 Bind (out)  [244895464]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:39 Bind (out)  [244895464]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:39 Bind (out)  [244895464]  bind function                  session #
+    '1'
+Time: 15:41:39 Prepare     [247831728]  OCIStmtPrepare                 session #
+    SELECT SUM(NVL(PCUSUARI.PERMETA,0)) PERMETA,
+           SUM(NVL(PCUSUARI.VLVENDAPREV,0)) VLVENDAPREV,
+           SUM(NVL(PCUSUARI.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+           SUM(NVL(PCUSUARI.QTPEDPREV,0)) QTPEDPREV,
+           SUM(NVL(PCUSUARI.NUMCLIPOS,0)) NUMCLIPOS
+    FROM PCUSUARI
+    WHERE PCUSUARI.CODSUPERVISOR = :CODSUPERVISOR
+      AND DTTERMINO IS NULL
+Time: 15:41:39 Bind (in)   [247831728]  bind function                  session #
+    27.000000
+Time: 15:41:39 Execute     [247831728]  OCIStmtExecute                 session #2
+    SELECT SUM(NVL(PCUSUARI.PERMETA,0)) PERMETA,
+           SUM(NVL(PCUSUARI.VLVENDAPREV,0)) VLVENDAPREV,
+           SUM(NVL(PCUSUARI.QTITENSPEDPREV,0)) QTITENSPEDPREV,
+           SUM(NVL(PCUSUARI.QTPEDPREV,0)) QTPEDPREV,
+           SUM(NVL(PCUSUARI.NUMCLIPOS,0)) NUMCLIPOS
+    FROM PCUSUARI
+    WHERE PCUSUARI.CODSUPERVISOR = :CODSUPERVISOR
+      AND DTTERMINO IS NULL
+Time: 15:41:39 Bind (out)  [247831728]  bind function                  session #
+    27.000000
+Time: 15:41:39 Prepare     [247990484]  OCIStmtPrepare                 session #
+    SELECT PCMETASUP.DATA, TO_CHAR(PCMETASUP.DATA, 'DD') DIA, TO_CHAR(PCMETASUP.DATA, 'MM') MES,  PCMETASUP.PERVENDAPREV, PCMETASUP.VLVENDAPREV,
+           PCMETASUP.CODSUPERVISOR, PCMETASUP.CODFILIAL
+    FROM PCMETASUP
+    WHERE DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND PCMETASUP.CODFILIAL = :CODFILIAL
+      AND PCMETASUP.CODSUPERVISOR = :CODSUPERVISOR
+    ORDER BY MES DESC, DIA
+Time: 15:41:39 Bind (in)   [247990484]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:39 Bind (in)   [247990484]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:39 Bind (in)   [247990484]  bind function                  session #
+    '1'
+Time: 15:41:39 Bind (in)   [247990484]  bind function                  session #
+    27.000000
+Time: 15:41:39 Execute     [247990484]  OCIStmtExecute                 session #2
+    SELECT PCMETASUP.DATA, TO_CHAR(PCMETASUP.DATA, 'DD') DIA, TO_CHAR(PCMETASUP.DATA, 'MM') MES,  PCMETASUP.PERVENDAPREV, PCMETASUP.VLVENDAPREV,
+           PCMETASUP.CODSUPERVISOR, PCMETASUP.CODFILIAL
+    FROM PCMETASUP
+    WHERE DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND PCMETASUP.CODFILIAL = :CODFILIAL
+      AND PCMETASUP.CODSUPERVISOR = :CODSUPERVISOR
+    ORDER BY MES DESC, DIA
+Time: 15:41:39 Bind (out)  [247990484]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:39 Bind (out)  [247990484]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:39 Bind (out)  [247990484]  bind function                  session #
+    '1'
+Time: 15:41:39 Bind (out)  [247990484]  bind function                  session #
+    27.000000
+Time: 15:41:39 Prepare     [247998828]  OCIStmtPrepare                 session #
+    SELECT COUNT(DATA) NDIAS,SUM(VLVENDAPREV) AS VLVENDAPREV
+    FROM PCMETASUP
+    WHERE CODSUPERVISOR = :CODSUPERVISOR
+      AND DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND CODFILIAL = :CODFILIAL
+Time: 15:41:39 Bind (in)   [247998828]  bind function                  session #
+    27.000000
+Time: 15:41:39 Bind (in)   [247998828]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:39 Bind (in)   [247998828]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:40 Bind (in)   [247998828]  bind function                  session #
+    '1'
+Time: 15:41:40 Execute     [247998828]  OCIStmtExecute                 session #2
+    SELECT COUNT(DATA) NDIAS,SUM(VLVENDAPREV) AS VLVENDAPREV
+    FROM PCMETASUP
+    WHERE CODSUPERVISOR = :CODSUPERVISOR
+      AND DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+      AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+      AND CODFILIAL = :CODFILIAL
+Time: 15:41:40 Bind (out)  [247998828]  bind function                  session #
+    27.000000
+Time: 15:41:40 Bind (out)  [247998828]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:40 Bind (out)  [247998828]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:40 Bind (out)  [247998828]  bind function                  session #
+    '1'
+Time: 15:41:40 Prepare     [248007172]  OCIStmtPrepare                 session #
+    SELECT DATA, TO_CHAR(DATA, 'DD') DIA
+      FROM PCDATAS
+     WHERE DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+                AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+       AND DIAUTIL = 'S'
+    ORDER BY DATA
+Time: 15:41:40 Bind (in)   [248007172]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:40 Bind (in)   [248007172]  bind function                  session #
+    '31/07/2025'
+Time: 15:41:40 Execute     [248007172]  OCIStmtExecute                 session #2
+    SELECT DATA, TO_CHAR(DATA, 'DD') DIA
+      FROM PCDATAS
+     WHERE DATA BETWEEN TO_DATE(:DATAINI,'DD/MM/YYYY')
+                AND TO_DATE(:DATAFIM,'DD/MM/YYYY')
+       AND DIAUTIL = 'S'
+    ORDER BY DATA
+Time: 15:41:40 Bind (out)  [248007172]  bind function                  session #
+    '01/07/2025'
+Time: 15:41:40 Bind (out)  [248007172]  bind function                  session #
+    '31/07/2025'
+Time: 15:42:00 Prepare     [244882916]  OCIStmtPrepare                 session #
+    SELECT SYSDATE
+      FROM DUAL
+Time: 15:42:00 Execute     [244882916]  OCIStmtExecute                 session #3
+    SELECT SYSDATE
+      FROM DUAL
+Time: 15:42:00 Transaction [0]          OCITransCommit                 session #3
+    Commit statement
+Time: 15:42:00 Prepare     [244882916]  OCIStmtPrepare                 session #
+    begin  :result := sys.dbms_transaction.local_transaction_id(true); end;
+Time: 15:42:00 Bind (in)   [244882916]  bind function                  session #
+    Null
+Time: 15:42:00 Execute     [244882916]  OCIStmtExecute                 session #3
+    begin  :result := sys.dbms_transaction.local_transaction_id(true); end;
+Time: 15:42:00 Bind (out)  [244882916]  bind function                  session #
+    '10.21.985935'
+Time: 15:42:00 Prepare     [244882916]  OCIStmtPrepare                 session #
+    begin  :result := sys.dbms_transaction.local_transaction_id; end;
+Time: 15:42:00 Bind (in)   [244882916]  bind function                  session #
+    Null
+Time: 15:42:00 Execute     [244882916]  OCIStmtExecute                 session #3
+    begin  :result := sys.dbms_transaction.local_transaction_id; end;
+Time: 15:42:00 Bind (out)  [244882916]  bind function                  session #
+    '10.21.985935'
+Time: 15:42:00 Prepare     [244882916]  OCIStmtPrepare                 session #
+    INSERT INTO PCLOGROTINA                                            
+                   (DATAINICIO                                            
+                  , CODROTINA                                             
+                  , CODFUNC                                               
+                  , EQUIPAMENTO                                           
+                  , DATAFINAL)                                            
+            VALUES (:DTINI                                                
+                  , :CODROTINA                                            
+                  , :MATRICULA                                            
+                  , SUBSTR(SYS_CONTEXT('USERENV', 'TERMINAL'), 1, 64) 
+                  , SYSDATE)
+Time: 15:42:00 Bind (in)   [244882916]  bind function                  session #
+    2025.08.05 15:41:31
+Time: 15:42:00 Bind (in)   [244882916]  bind function                  session #
+    353.000000
+Time: 15:42:00 Bind (in)   [244882916]  bind function                  session #
+    503
+Time: 15:42:00 Execute     [244882916]  OCIStmtExecute                 session #3
+    INSERT INTO PCLOGROTINA                                            
+                   (DATAINICIO                                            
+                  , CODROTINA                                             
+                  , CODFUNC                                               
+                  , EQUIPAMENTO                                           
+                  , DATAFINAL)                                            
+            VALUES (:DTINI                                                
+                  , :CODROTINA                                            
+                  , :MATRICULA                                            
+                  , SUBSTR(SYS_CONTEXT('USERENV', 'TERMINAL'), 1, 64) 
+                  , SYSDATE)
+Time: 15:42:00 Bind (out)  [244882916]  bind function                  session #
+    2025.08.05 15:41:31
+Time: 15:42:00 Bind (out)  [244882916]  bind function                  session #
+    353.000000
+Time: 15:42:00 Bind (out)  [244882916]  bind function                  session #
+    503
+Time: 15:42:00 Transaction [0]          OCITransCommit                 session #3
+    Commit statement
+**** end log for Process #8236 *************************
+
+**** start log for WinThor - Sistema de Gestão Empresarial *************************
+Time: 15:41:26 Attach      [0]          installed                      session #
+    Log started for WinThor - Sistema de Gestão Empresarial [process id 2492,2761]
+Time: 15:41:49 Execute     [158386288]  OCIStmtExecute                 session #1
+    prepared sql statement not found
+**** end log for WinThor - Sistema de Gestão Empresarial *************************
+
